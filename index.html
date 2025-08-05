@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="SMANSAconfess - Tempat curhat anonim siswa SMAN 1 Poigar">
+  <title>SMANSAconfess • SMAN 1 Poigar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --card: #ffffff;
+      --text: #222;
+      --text-secondary: #666;
+      --primary: #003366;
+      --accent: #e91e63;
+      --border: #e0e0e0;
+      --shadow: rgba(0, 0, 0, 0.08);
+    }
+
+    .dark {
+      --bg: #121212;
+      --card: #1e1e1e;
+      --text: #f0f0f0;
+      --text-secondary: #aaa;
+      --border: #333;
+      --shadow: rgba(0, 0, 0, 0.2);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      transition: background-color 0.4s ease, color 0.4s ease;
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    header h1::before {
+      content: "💬";
+    }
+
+    .theme-toggle {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.3rem;
+      cursor: pointer;
+      margin-left: 1rem;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 5rem 1rem 4rem;
+      background: linear-gradient(135deg, var(--primary), #0055aa);
+      color: white;
+    }
+
+    .hero h2 {
+      font-size: 2.3rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      opacity: 0.95;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2rem;
+      margin: 0.5rem;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.05rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 16px var(--shadow);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 3rem auto;
+      padding: 0 1rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.7rem;
+      color: var(--primary);
+      margin-bottom: 2.2rem;
+      font-weight: 600;
+    }
+
+    .refresh-btn {
+      display: inline-block;
+      padding: 0.6rem 1.5rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-bottom: 1.5rem;
+    }
+
+    .category-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .category-tab {
+      padding: 0.6rem 1.2rem;
+      background: var(--border);
+      color: var(--text-secondary);
+      border-radius: 50px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .category-tab.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    .form-container {
+      background: var(--card);
+      padding: 2.2rem;
+      border-radius: 16px;
+      box-shadow: 0 6px 22px var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .form-group {
+      margin-bottom: 1.4rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: var(--primary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .char-count {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      text-align: right;
+      margin-top: 0.3rem;
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-top: 0.4rem;
+    }
+
+    .checkbox-group label {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: normal;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .btn-submit {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.9rem 2rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .info-box {
+      margin-top: 1.6rem;
+      padding: 1.3rem;
+      background: #fff8e1;
+      border: 1px solid #ffd54f;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      color: #e65100;
+      line-height: 1.6;
+    }
+
+    .question-item {
+      background: var(--card);
+      padding: 1.7rem;
+      margin-bottom: 1.8rem;
+      border-radius: 16px;
+      box-shadow: 0 5px 18px var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .sender {
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      line-height: 1.7;
+      margin: 0.8rem 0;
+      color: var(--text);
+    }
+
+    .meta {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin: 0.6rem 0;
+    }
+
+    .actions a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .reply-form {
+      margin-top: 1.3rem;
+      padding-top: 1.2rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .reply-form textarea {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--text);
+      resize: vertical;
+      height: 70px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .reply-form button {
+      margin-top: 0.7rem;
+      padding: 0.6rem 1.3rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .replies {
+      margin-top: 1.2rem;
+      padding: 1.1rem;
+      background: rgba(0, 51, 102, 0.06);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.95rem;
+    }
+
+    .replies p {
+      margin: 0.5rem 0;
+      color: var(--text);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.8rem 1rem;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-top: 3rem;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>SMANSAconfess</h1>
+    <button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+  </header>
+
+  <section class="hero">
+    <h2>Welcome Guyss,,!</h2>
+    <p>Kamu bebas curhat, tanya, atau semangati teman — tanpa takut di-judge. 100% anonim & aman.</p>
+    <a href="#kirim" class="btn primary">Curhat Sekarang</a>
+    <a href="#feed" class="btn secondary">Baca Curhatan Teman</a>
+  </section>
+
+  <!-- Kirim Curhatan -->
+  <section id="kirim" class="container">
+    <h2 class="section-title">📝 Kirim Curhatanmu</h2>
+    <div class="form-container">
+      <form id="questionForm">
+        <div class="form-group">
+          <label for="question">Apa yang ingin kamu sampaikan? (max 300 karakter)</label>
+          <textarea 
+            id="question" 
+            class="form-control" 
+            maxlength="300" 
+            placeholder="Aku sering minder karena nilai jelek..."
+            required></textarea>
+          <div class="char-count"><span id="charCount">0</span>/300</div>
+        </div>
+
+        <div class="form-group">
+          <label>Kategori Curhatan</label>
+          <div class="checkbox-group">
+            <label><input type="radio" name="kategori" value="curhat" checked> Curhat</label>
+            <label><input type="radio" name="kategori" value="saran"> Saran</label>
+            <label><input type="radio" name="kategori" value="lucu"> Lucu</label>
+            <label><input type="radio" name="kategori" value="sekolah"> Sekolah</label>
+            <label><input type="radio" name="kategori" value="cinta"> Cinta</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Identitas</label>
+          <div class="checkbox-group">
+            <label><input type="radio" name="anonim" value="ya" checked> Anonim</label>
+            <label><input type="radio" name="anonim" value="tidak"> Gunakan Inisial</label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit">Kirim Curhatan</button>
+      </form>
+
+      <div class="info-box">
+        ℹ️ Curhatanmu akan ditinjau admin sebelum tayang.<br>
+        Dilarang: bully, SARA, atau menyebut nama orang langsung.
+      </div>
+    </div>
+  </section>
+
+  <!-- Feed -->
+  <section id="feed" class="container">
+    <h2 class="section-title">💬 Curhat & Tanya Teman</h2>
+
+    <button onclick="refreshFeed()" class="refresh-btn">🔁 Refresh Feed</button>
+
+    <div class="category-tabs">
+      <div class="category-tab active" onclick="filterFeed('all')">Semua</div>
+      <div class="category-tab" onclick="filterFeed('curhat')">Curhat</div>
+      <div class="category-tab" onclick="filterFeed('saran')">Saran</div>
+      <div class="category-tab" onclick="filterFeed('lucu')">Lucu</div>
+      <div class="category-tab" onclick="filterFeed('sekolah')">Sekolah</div>
+      <div class="category-tab" onclick="filterFeed('cinta')">Cinta</div>
+    </div>
+
+    <div id="feed-questions">
+      <!-- Curhatan muncul di sini -->
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 SMANSAconfess • SMAN 1 Poigar • Dikelola oleh OSIS & Guru BK</p>
+    <p><a href="mailto:bk@sman1poigar.sch.id">Kontak Admin</a></p>
+  </footer>
+
+  <script>
+    let currentFilter = 'all';
+
+    function filterFeed(kategori) {
+      currentFilter = kategori;
+      document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+      event.target.classList.add('active');
+      loadApprovedQuestions();
+    }
+
+    function refreshFeed() {
+      loadApprovedQuestions();
+      document.querySelector('.category-tab.active')?.click();
+      alert("Feed diperbarui! Curhatan terbaru sudah muncul.");
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+      localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+    }
+
+    document.getElementById('questionForm')?.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const question = document.getElementById('question').value.trim();
+      if (!question) return alert("Isi dulu curhatannya!");
+
+      const kategori = document.querySelector('input[name="kategori"]:checked').value;
+      const sender = document.querySelector('input[name="anonim"]:checked').value === 'tidak' ? 'Siswa' : 'Anonim';
+
+      const pending = JSON.parse(localStorage.getItem('smansacon_fess_pending') || '[]');
+      pending.push({
+        id: Date.now(),
+        text: question,
+        time: new Date().toLocaleString('id-ID'),
+        sender: sender,
+        kategori: kategori
+      });
+      localStorage.setItem('smansacon_fess_pending', JSON.stringify(pending));
+
+      alert("Terima kasih! Curhatanmu sedang menunggu persetujuan admin.");
+      this.reset();
+      document.getElementById('charCount').textContent = '0';
+    });
+
+    function loadApprovedQuestions() {
+      const container = document.getElementById('feed-questions');
+      const approved = JSON.parse(localStorage.getItem('smansacon_fess_approved') || '[]');
+      const filtered = currentFilter === 'all' ? approved : approved.filter(q => q.kategori === currentFilter);
+
+      container.innerHTML = '';
+      if (filtered.length === 0) {
+        container.innerHTML = `<p style="text-align:center; color:#666">Belum ada curhatan di kategori <strong>${capitalize(currentFilter)}</strong>.</p>`;
+      } else {
+        filtered.forEach(msg => {
+          const div = document.createElement('div');
+          div.className = 'question-item';
+          div.innerHTML = `
+            <p><strong>${msg.sender} • #${capitalize(msg.kategori)}</strong></p>
+            <p class="question-text">"${msg.text}"</p>
+            <div class="meta">🕒 ${msg.time}</div>
+            <div class="actions">
+              <a href="#" onclick="toggleReply('reply-${msg.id}')">💬 Balas</a>
+            </div>
+            <div id="reply-${msg.id}" class="reply-form" style="display:none;">
+              <textarea placeholder="Tulis balasan..."></textarea>
+              <button onclick="addReply('reply-${msg.id}', 'q-${msg.id}')">Kirim</button>
+            </div>
+            <div class="replies" id="replies-q-${msg.id}"></div>
+          `;
+          container.appendChild(div);
+        });
+      }
+      loadReplies();
+    }
+
+    function toggleReply(id) {
+      const el = document.getElementById(id);
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function addReply(formId, qId) {
+      const textarea = document.querySelector(`#${formId} textarea`);
+      const replyText = textarea.value.trim();
+      if (!replyText) return alert("Balasan tidak boleh kosong!");
+
+      const repliesEl = document.getElementById(`replies-${qId}`);
+      const p = document.createElement('p');
+      p.innerHTML = `<strong>Anonim:</strong> ${replyText}`;
+      repliesEl.appendChild(p);
+
+      const replies = JSON.parse(localStorage.getItem('smansacon_fess_replies') || '{}');
+      if (!replies[qId]) replies[qId] = [];
+      replies[qId].push(replyText);
+      localStorage.setItem('smansacon_fess_replies', JSON.stringify(replies));
+
+      textarea.value = '';
+      document.getElementById(formId).style.display = 'none';
+    }
+
+    function loadReplies() {
+      const replies = JSON.parse(localStorage.getItem('smansacon_fess_replies') || '{}');
+      for (const [qId, texts] of Object.entries(replies)) {
+        const el = document.getElementById(`replies-${qId}`);
+        if (el) {
+          texts.forEach(text => {
+            const p = document.createElement('p');
+            p.innerHTML = `<strong>Anonim:</strong> ${text}`;
+            el.appendChild(p);
+          });
+        }
+      }
+    }
+
+    function capitalize(str) {
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    window.onload = function() {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.body.classList.add('dark');
+      } else {
+        document.body.classList.remove('dark');
+      }
+
+      const textarea = document.getElementById('question');
+      const charCount = document.getElementById('charCount');
+      if (textarea && charCount) {
+        charCount.textContent = textarea.value.length;
+        textarea.addEventListener('input', () => {
+          charCount.textContent = textarea.value.length;
+        });
+      }
+
+      loadApprovedQuestions();
+      filterFeed('all');
+    };
+  </script>
+</body>
+</html>
